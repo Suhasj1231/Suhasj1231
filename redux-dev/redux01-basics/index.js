@@ -1,32 +1,96 @@
-// console.log('hello suhas!!');
+import { createStore, applyMiddleware } from "redux";
+import pkg from "redux-logger";
+const { createLogger } = pkg;
 
-import { createStore } from "redux";
+// 1️⃣ Logger middleware
+const logger = createLogger();
 
-// 1️⃣ Reducer
-const counterReducer = (state = 0, action) => {
+// 2️⃣ Action type constants
+const INCREMENT = "INCREMENT";
+const DECREMENT = "DECREMENT";
+const INCREMENT_BY_AMOUNT = "INCREMENT_BY_AMOUNT";
+const DECREMENT_BY_AMOUNT = "DECREMENT_BY_AMOUNT";
+
+// 3️⃣ Action creators
+const increment = () => ({ type: INCREMENT });
+const decrement = () => ({ type: DECREMENT });
+const incrementByAmount = (amount) => ({ type: INCREMENT_BY_AMOUNT, payload: amount });
+const decrementByAmount = (amount) => ({ type: DECREMENT_BY_AMOUNT, payload: amount });
+
+// 4️⃣ Initial state
+const initialState = { count: 0 };
+
+// 5️⃣ Reducer
+function counterReducer(state = initialState, action) {
   switch (action.type) {
-    case "INCREMENT":
-      return state + 1;
-    case "DECREMENT":
-      return state - 1;
+    case INCREMENT:
+      return { ...state, count: state.count + 1 };
+    case DECREMENT:
+      return { ...state, count: state.count - 1 };
+    case INCREMENT_BY_AMOUNT:
+      return { ...state, count: state.count + action.payload };
+    case DECREMENT_BY_AMOUNT:
+      return { ...state, count: state.count - action.payload };
     default:
       return state;
   }
-};
+}
 
-// 2️⃣ Create Store
-const store = createStore(counterReducer);
+// 6️⃣ Create store with middleware
+const store = createStore(counterReducer, applyMiddleware(logger));
 
-// 3️⃣ getState()
-console.log("Initial State:", store.getState());
+// 7️⃣ Dispatch actions to test
+store.dispatch(increment());             // count +1
+store.dispatch(decrement());             // count -1
+store.dispatch(incrementByAmount(5));    // count +5
+store.dispatch(decrementByAmount(3));    // count -3
 
-// 4️⃣ subscribe() - listen to every update
-store.subscribe(() => {
-  console.log("State changed:", store.getState());
-});
 
-// 5️⃣ dispatch() - send actions to update state
-store.dispatch({ type: "INCREMENT" });
-store.dispatch({ type: "INCREMENT" });
-store.dispatch({ type: "DECREMENT" });
+
+
+
+
+
+
+
+
+
+
+// import { createStore, applyMiddleware } from "redux";
+// import pkg from "redux-logger";
+// const { createLogger } = pkg;
+
+// const logger = createLogger();
+
+// const initialState = { count: 0 };
+
+// function counterReducer(state = initialState, action) {
+//   switch (action.type) {
+//     case "INCREMENT":
+//       return { ...state, count: state.count + 1 };
+
+//     case "DECREMENT":
+//       return { ...state, count: state.count - 1 };
+
+//     case "INCREMENT_BY_AMOUNT":
+//       return { ...state, count: state.count + action.payload };
+
+//     default:
+//       return state;
+//   }
+// }
+
+// const store = createStore(counterReducer, applyMiddleware(logger));
+
+// setInterval(() => {
+//   store.dispatch({ type: "INCREMENT" });
+
+// // store.dispatch({ type: "DECREMENT" });
+
+// // store.dispatch({ 
+// //   type: "INCREMENT_BY_AMOUNT", 
+// //   payload: 5 
+// // });
+// }, 4000);
+
 
