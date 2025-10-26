@@ -1,0 +1,14 @@
+{
+  "accounts": [
+    { "id": 1, "amount": 200 },
+    { "id": 2, "amount": 350 },
+    { "id": 3, "amount": 500 },
+    { "id": 4, "amount": 150 },
+    { "id": 5, "amount": 400 },
+    { "id": 6, "amount": 250 },
+    { "id": 7, "amount": 300 },
+    { "id": 8, "amount": 450 },
+    { "id": 9, "amount": 600 },
+    { "id": 10, "amount": 100 }
+  ]
+}
